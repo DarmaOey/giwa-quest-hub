@@ -56,20 +56,20 @@ export default function About() {
         <p className="muted">
           QuestBadge:{" "}
           <a
-            href="https://sepolia-explorer.giwa.io/address/0xA164d4ea6b45305dE2817c53E88Fa2A6B3cb1F70"
+            href="https://sepolia-explorer.giwa.io/address/0xF7D5534228cc43D3B5c51C9a6447606bcD7b5723"
             target="_blank"
             rel="noreferrer"
           >
-            0xA164d4ea…b1F70
+            0xF7D5534…b5723
           </a>
           <br />
           FlashGuess:{" "}
           <a
-            href="https://sepolia-explorer.giwa.io/address/0x2BFDe743ef69fA79df673eE36BF29171710b0ce6"
+            href="https://sepolia-explorer.giwa.io/address/0x0f484c4B8A7A0303219D0388a6eeB044fC294810"
             target="_blank"
             rel="noreferrer"
           >
-            0x2BFDe743…0ce6
+            0x0f484c4…294810
           </a>
         </p>
       </div>

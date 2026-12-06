@@ -95,42 +95,80 @@ contract QuestBadge is ERC721, Ownable {
         return string(abi.encodePacked("data:application/json;base64,", _base64(bytes(json))));
     }
 
-    /// @notice Per-quest on-chain SVG, GIWA dark theme (#0b0d12 bg, white art).
+    /// @notice Per-quest on-chain SVG: GIWA dark theme, official Giwa wing mark,
+    ///         gradient frame, glow accents, quest label plate.
     function _svgDataUri(uint8 q) internal pure returns (string memory) {
+        // official Giwa wing mark (from giwa-icon.svg, 129x129 box), scaled 0.87 -> 112px
+        string memory giwaMark = string(
+            abi.encodePacked(
+                "<g transform='translate(104 22) scale(0.87)' fill='url(#acc)'>",
+                "<path d='M36.4741 30.6603C37.3935 29.5121 39.0582 29.3205 40.2798 30.14C46.6303 34.4004 54.7101 37.1723 64.177 37.1723C73.779 37.1722 82.2813 34.4146 88.6126 30.171C89.8462 29.3442 91.5311 29.5309 92.4563 30.6925L103.46 44.507C103.77 44.8965 103.705 45.4642 103.31 45.7663C92.8709 53.7364 79.0447 58.3873 64.177 58.3873C49.1513 58.3873 35.7635 53.4104 25.55 45.7663C25.1476 45.4652 25.0799 44.8913 25.394 44.4989L36.4741 30.6603Z'/>",
+                "<path d='M36.4741 98.5233C37.3935 99.6715 39.0582 99.863 40.2798 99.0436C46.6303 94.7832 54.7101 92.0113 64.177 92.0113C73.779 92.0113 82.2813 94.769 88.6126 99.0126C89.8462 99.8394 91.5311 99.6527 92.4563 98.4911L103.46 84.6766C103.77 84.2871 103.705 83.7194 103.31 83.4172C92.8709 75.4472 79.0447 70.7963 64.177 70.7963C49.1513 70.7963 35.7635 75.7732 25.55 83.4173C25.1476 83.7184 25.0799 84.2923 25.394 84.6847L36.4741 98.5233Z'/>",
+                '</g>'
+            )
+        );
         string memory motif;
+        string memory label;
         if (q == uint8(QuestType.WELCOME)) {
-            // simplified GIWA-like motif: two stacked curved bars
+            label = 'WELCOME';
             motif = string(
                 abi.encodePacked(
-                    '<path d="M70 130 Q160 92 250 130" stroke="#ffffff" stroke-width="14" fill="none" stroke-linecap="round"/>',
-                    '<path d="M70 170 Q160 132 250 170" stroke="#ffffff" stroke-width="14" fill="none" stroke-linecap="round" opacity="0.75"/>'
+                    "<g filter='url(#glow)'>",
+                    "<path d='M96 156 Q160 122 224 156' stroke='url(#acc)' stroke-width='12' fill='none' stroke-linecap='round'/>",
+                    "<path d='M78 192 Q160 150 242 192' stroke='#ffffff' stroke-width='10' fill='none' stroke-linecap='round' opacity='0.8'/>",
+                    "<path d='M108 220 Q160 194 212 220' stroke='#6f86ff' stroke-width='8' fill='none' stroke-linecap='round' opacity='0.75'/>",
+                    '</g>',
+                    "<circle cx='160' cy='176' r='4' fill='#ffffff'/>",
+                    "<circle cx='88' cy='166' r='3' fill='#8f5cff'/>",
+                    "<circle cx='236' cy='210' r='3' fill='#4f7cff'/>"
                 )
             );
         } else if (q == uint8(QuestType.FLASH_GUESS_WIN)) {
-            // lightning bolt motif
+            label = 'FLASH GUESS';
             motif = string(
                 abi.encodePacked(
-                    '<polygon points="170,60 118,170 158,170 138,240 226,130 178,130 200,60" fill="#ffffff"/>'
+                    "<g filter='url(#glow)'>",
+                    "<polygon points='176,118 110,220 154,220 132,286 226,178 176,178 206,118' fill='url(#bolt)'/>",
+                    '</g>',
+                    "<polygon points='176,118 110,220 154,220 132,286 226,178 176,178 206,118' fill='none' stroke='#ffffff' stroke-width='2' opacity='0.6'/>"
                 )
             );
         } else {
-            // compass motif
+            label = 'EXPLORER';
             motif = string(
                 abi.encodePacked(
-                    '<circle cx="160" cy="150" r="72" stroke="#ffffff" stroke-width="8" fill="none"/>',
-                    '<polygon points="160,92 184,150 160,208 136,150" fill="#ffffff"/>',
-                    '<circle cx="160" cy="150" r="10" fill="#0b0d12"/>'
+                    "<g filter='url(#glow)'>",
+                    "<circle cx='160' cy='196' r='62' stroke='url(#ring)' stroke-width='6' fill='none'/>",
+                    "<line x1='160' y1='134' x2='160' y2='148' stroke='#ffffff' stroke-width='4'/>",
+                    "<line x1='160' y1='244' x2='160' y2='258' stroke='#ffffff' stroke-width='4'/>",
+                    "<line x1='98' y1='196' x2='112' y2='196' stroke='#ffffff' stroke-width='4'/>",
+                    "<line x1='208' y1='196' x2='222' y2='196' stroke='#ffffff' stroke-width='4'/>",
+                    "<polygon points='160,152 180,196 160,240 140,196' fill='url(#acc)'/>",
+                    "<circle cx='160' cy='196' r='9' fill='#0b0d12' stroke='#ffffff' stroke-width='3'/>",
+                    '</g>'
                 )
             );
         }
         string memory svg = string(
             abi.encodePacked(
-                '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320">',
-                '<rect width="320" height="320" rx="24" fill="#0b0d12"/>',
-                '<rect x="10" y="10" width="300" height="300" rx="18" fill="none" stroke="#232a3d" stroke-width="3"/>',
+                "<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'>",
+                '<defs>',
+                "<linearGradient id='bg' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#0b0d12'/><stop offset='1' stop-color='#141c33'/></linearGradient>",
+                "<linearGradient id='acc' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#ffffff'/><stop offset='1' stop-color='#a9bdff'/></linearGradient>",
+                "<linearGradient id='ring' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#4f7cff'/><stop offset='1' stop-color='#8f5cff'/></linearGradient>",
+                "<linearGradient id='bolt' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#ffe08a'/><stop offset='1' stop-color='#ff9d3c'/></linearGradient>",
+                "<filter id='glow' x='-40%' y='-40%' width='180%' height='180%'><feGaussianBlur stdDeviation='5' result='b'/><feMerge><feMergeNode in='b'/><feMergeNode in='SourceGraphic'/></feMerge></filter>",
+                '</defs>',
+                "<rect width='320' height='320' rx='28' fill='url(#bg)'/>",
+                "<rect x='7' y='7' width='306' height='306' rx='23' fill='none' stroke='url(#ring)' stroke-width='3' opacity='0.95'/>",
+                giwaMark,
                 motif,
-                '<text x="160" y="292" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#8b93a7">GIWA QUEST BADGE</text>',
-                "</svg>"
+                "<rect x='46' y='282' width='228' height='24' rx='12' fill='#1a2138'/>",
+                "<text x='160' y='299' text-anchor='middle' font-family='Arial, sans-serif' font-size='13' font-weight='bold' letter-spacing='3' fill='#e6ecff'>",
+                label,
+                '</text>',
+                "<text x='160' y='317' text-anchor='middle' font-family='Arial, sans-serif' font-size='9' letter-spacing='2' fill='#8b93a7'>GIWA SEPOLIA - 91342</text>",
+                '</svg>'
             )
         );
         return string(
