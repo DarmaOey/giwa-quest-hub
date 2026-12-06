@@ -2,8 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 
 const EXPLORER = "https://sepolia-explorer.giwa.io";
-const QUEST_BADGE = "0xd174db92d555c6483db830be3fb25304402cad05";
-const FLASH_GUESS = "0x8656b28c3b2fae4f4bbb8f83fd927e560fb454dd";
+const QUEST_BADGE = "0xA164d4ea6b45305dE2817c53E88Fa2A6B3cb1F70";
+const FLASH_GUESS = "0x2BFDe743ef69fA79df673eE36BF29171710b0ce6";
 
 export default function Footer() {
   return (
