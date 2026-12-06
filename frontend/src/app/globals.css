@@ -296,3 +296,73 @@ h2 {
   color: var(--red);
   font-size: 0.85rem;
 }
+
+/* leaderboard */
+.lb-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.lb-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+.lb-row:last-child {
+  border-bottom: none;
+}
+.lb-rank {
+  width: 2.6em;
+  font-weight: 700;
+}
+.lb-addr {
+  flex: 1;
+  color: var(--text);
+  font-family: ui-monospace, monospace;
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+.lb-addr:hover {
+  color: var(--accent);
+}
+.lb-wins {
+  color: var(--green);
+  font-weight: 600;
+}
+
+/* recent activity */
+.activity-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.88rem;
+}
+.activity-list li {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+.activity-list li:last-child {
+  border-bottom: none;
+}
+.activity-list a {
+  color: var(--accent);
+  text-decoration: none;
+  font-family: ui-monospace, monospace;
+}
+
+/* bridge page */
+.bridge-steps {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 0.9rem;
+  display: grid;
+  gap: 6px;
+}
+.bridge-btn {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  margin: 16px 0;
+}

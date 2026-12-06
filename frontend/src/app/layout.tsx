@@ -54,6 +54,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Link href="/quests">Quests</Link>
               <Link href="/game">FlashGuess</Link>
               <Link href="/badges">Badges</Link>
+              <Link href="/leaderboard">Leaderboard</Link>
+              <Link href="/bridge">Bridge</Link>
+              <Link href="/about">About</Link>
             </nav>
             <ConnectWallet />
           </header>
