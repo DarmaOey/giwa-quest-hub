@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import RecentActivity from "@/components/RecentActivity";
 
 export default function Home() {
   return (
@@ -51,6 +52,20 @@ export default function Home() {
           Your soulbound badges, decoded straight from on-chain tokenURI.
         </p>
         <Link href="/badges">View badges →</Link>
+      </div>
+      <RecentActivity />
+
+      <div className="card">
+        <h2>🏆 Leaderboard</h2>
+        <p className="muted">Top FlashGuess winners, recorded on-chain.</p>
+        <Link href="/leaderboard">View leaderboard →</Link>
+      </div>
+      <div className="card">
+        <h2>🌉 Bridge</h2>
+        <p className="muted">
+          Need testnet ETH on GIWA Sepolia? Bridge via the official UI.
+        </p>
+        <Link href="/bridge">How to bridge →</Link>
       </div>
     </div>
   );
