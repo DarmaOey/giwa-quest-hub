@@ -6,7 +6,38 @@
 **Deployer / owner:** `0x66c27f2EF4461267E429FFa8904B128eb31AD4A2`
 **Deployed:** 2026-12-06 (Foundry `forge script`, Solc 0.8.36, optimizer default)
 
-## Contract addresses
+## v2 redeploy (2026-12-06) — CURRENT
+
+Redeployed with on-chain SVG badge art in `tokenURI` (per-quest GIWA motifs:
+stacked curved bars / lightning bolt / compass, dark #0b0d12 theme) and the
+FlashGuess leaderboard (top-10 by wins, `getLeaderboard()`) plus the now fully
+indexed `WinRecorded(address indexed player, uint256 indexed totalWins)` event.
+
+| Contract | Address | Explorer |
+|---|---|---|
+| QuestBadge v2 (SBT, **current**) | `0xA164d4ea6b45305dE2817c53E88Fa2A6B3cb1F70` | https://sepolia-explorer.giwa.io/address/0xA164d4ea6b45305dE2817c53E88Fa2A6B3cb1F70 |
+| FlashGuess v2 (**current**) | `0x2BFDe743ef69fA79df673eE36BF29171710b0ce6` | https://sepolia-explorer.giwa.io/address/0x2BFDe743ef69fA79df673eE36BF29171710b0ce6 |
+
+v2 transactions:
+
+| # | Action | Tx hash |
+|---|---|---|
+| 1 | Deploy QuestBadge v2 | `0x9f869854aee186fc25deb5a1e88ba8cc36e996dc8edf26dcd0859bd3319db443` |
+| 2 | Deploy FlashGuess v2 | `0x6729b91a84470735b236adf9b75c026a5c303d00372975cb3e3c2ca1ddd0dcd7` |
+| 3 | setAuthorized(FlashGuess v2, true) | `0xbb923958912b20f2c7bb56c1fe186f38e919e1e23819d1755036b2cbf02fce62` |
+| 4 | mint WELCOME badge (deployer) | `0x4ad83b17713d06b30e0b7ff1ecdf61b1fa1c79b41967dfed9561a26b0856f6cb` |
+
+Smoke test: WELCOME token #1 minted by the deployer; `tokenURI(1)` decoded
+off-chain — JSON contains `"image":"data:image/svg+xml;base64,..."`, SVG
+decodes to a 320×320 `<svg>` with the `#0b0d12` background and the two stacked
+GIWA-like curved bars.
+
+The frontend (`frontend/src/lib/chains.ts`) points at the v2 addresses. The
+old v1 addresses below remain on-chain but are no longer wired to the app;
+badges minted on v1 stay there and are not migrated.
+
+## Contract addresses (v1 — superseded)
+
 
 | Contract | Address | Explorer |
 |---|---|---|
