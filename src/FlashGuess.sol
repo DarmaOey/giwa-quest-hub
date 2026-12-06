@@ -39,8 +39,30 @@ contract FlashGuess {
     event RoundOpened(uint256 indexed roundId, bytes32 commit, uint256 openedBlock);
     event Guessed(uint256 indexed roundId, address indexed player, uint256 guess);
     event RoundRevealed(uint256 indexed roundId, uint256 secret, uint256 winners);
-    event WinRecorded(address indexed player, uint256 totalWins);
+    event WinRecorded(address indexed player, uint256 indexed totalWins);
     event BadgeGranted(address indexed player);
+
+    // ---- leaderboard: top winners by win count ----
+    address[] public leaderboard;
+    mapping(address => bool) private _onLeaderboard;
+    uint256 public constant LEADERBOARD_SIZE = 10;
+
+    function leaderboardSize() external view returns (uint256) {
+        return leaderboard.length;
+    }
+
+    /// @notice Top winners by win count (unsorted entries; sort client-side).
+    ///         New winners are appended until LEADERBOARD_SIZE entries exist,
+    ///         after which a new winner only enters if they beat the current minimum.
+    function getLeaderboard() external view returns (address[] memory entries, uint256[] memory winCounts) {
+        uint256 n = leaderboard.length;
+        entries = new address[](n);
+        winCounts = new uint256[](n);
+        for (uint256 i = 0; i < n; i++) {
+            entries[i] = leaderboard[i];
+            winCounts[i] = wins[entries[i]];
+        }
+    }
 
     modifier onlyOwner() {
         if (msg.sender != owner) revert NotOwner();
@@ -102,6 +124,7 @@ contract FlashGuess {
     function _recordWin(address player) internal {
         wins[player]++;
         emit WinRecorded(player, wins[player]);
+        _updateLeaderboard(player);
         if (wins[player] >= WINS_FOR_BADGE && !badgeGranted[player]) {
             badgeGranted[player] = true;
             try badge.mint(player, uint8(QuestBadge.QuestType.FLASH_GUESS_WIN)) {
@@ -109,6 +132,30 @@ contract FlashGuess {
             } catch {
                 // badge mint failed (e.g. already held); ignore
             }
+        }
+    }
+
+    function _updateLeaderboard(address player) internal {
+        if (_onLeaderboard[player]) return;
+        if (leaderboard.length < LEADERBOARD_SIZE) {
+            leaderboard.push(player);
+            _onLeaderboard[player] = true;
+            return;
+        }
+        // full: replace the weakest entry if this player beats it
+        uint256 weakestIdx;
+        uint256 weakestWins = type(uint256).max;
+        for (uint256 i = 0; i < leaderboard.length; i++) {
+            uint256 w = wins[leaderboard[i]];
+            if (w < weakestWins) {
+                weakestWins = w;
+                weakestIdx = i;
+            }
+        }
+        if (wins[player] > weakestWins) {
+            _onLeaderboard[leaderboard[weakestIdx]] = false;
+            leaderboard[weakestIdx] = player;
+            _onLeaderboard[player] = true;
         }
     }
 }
