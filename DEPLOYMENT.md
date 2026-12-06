@@ -96,3 +96,14 @@ forge script script/Deploy.s.sol \
   --rpc-url https://sepolia-rpc.giwa.io \
   --chain 91342 --broadcast
 ```
+
+## v2.1 — premium badge SVG art redeploy (2026-12-06)
+
+QuestBadge art upgraded in-contract: official Giwa wing mark (from public/giwa-icon.svg), gradient defs, glow filter, per-quest motifs (welcome waves / gold flash bolt / explorer compass), label plate + "GIWA SEPOLIA - 91342" caption baked into the base64 tokenURI SVG.
+
+- QuestBadge: 0xF7D5534228cc43D3B5c51C9a6447606bcD7b5723
+- FlashGuess: 0x0f484c4B8A7A0303219D0388a6eeB044fC294810 (authorized=true verified on-chain)
+- On-chain smoke test: WELCOME badge minted to operator (tx 0x2a7281c3d28bcde076aca7bffa031d2a20728b7d3865b8786fa03c8f5c677eba, tokenId 1); tokenURI fetched live via cast, decoded SVG contains Giwa wing paths + glow filter.
+- Tests: forge test — 33 passed, 0 failed.
+- Frontend addresses updated (chains.ts, Footer.tsx, about page); build clean; deployed to https://giwa-sbt.vercel.app via CLI.
+- Badge SVG preview: badge_preview_v21.svg (glow filter stripped for static preview only — on-chain URI retains it).
