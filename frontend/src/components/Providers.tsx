@@ -1,13 +1,19 @@
 "use client";
 
-import { createConfig, http, useConnect, useAccount, WagmiProvider } from "wagmi";
+import { createConfig, http, WagmiProvider } from "wagmi";
+import { injected } from "wagmi/connectors";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { giwaSepolia } from "@/lib/chains";
 import { useState, type ReactNode } from "react";
 
+// `injected({ shimDisconnect: true })` keeps the connector listed even before a
+// provider is detected. This is required for mobile dApp browsers (Rabby, OKX,
+// Bitget, Trust…) that inject an EIP-1193 provider late or expose multiple
+// wallets via EIP-6963 announceProvider — wagmi discovers those at runtime, so
+// each injected wallet shows up as its own connector.
 export const wagmiConfig = createConfig({
   chains: [giwaSepolia],
-  connectors: [], // injected connector discovered at runtime
+  connectors: [injected({ shimDisconnect: true })],
   transports: {
     [giwaSepolia.id]: http("https://sepolia-rpc.giwa.io"),
   },
@@ -22,16 +28,4 @@ export function Providers({ children }: { children: ReactNode }) {
       <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
     </WagmiProvider>
   );
-}
-
-export function useInjected() {
-  const { connect, connectors, isPending } = useConnect();
-  const { address } = useAccount();
-  const injected = connectors.find((c) => c.id === "injected" || c.type === "injected");
-  return {
-    address,
-    connectInjected: () => injected && connect({ connector: injected }),
-    isPending,
-    hasConnector: !!injected,
-  };
 }
