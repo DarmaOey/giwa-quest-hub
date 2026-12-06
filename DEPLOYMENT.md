@@ -15,8 +15,10 @@ indexed `WinRecorded(address indexed player, uint256 indexed totalWins)` event.
 
 | Contract | Address | Explorer |
 |---|---|---|
-| QuestBadge v2 (SBT, **current**) | `0xA164d4ea6b45305dE2817c53E88Fa2A6B3cb1F70` | https://sepolia-explorer.giwa.io/address/0xA164d4ea6b45305dE2817c53E88Fa2A6B3cb1F70 |
-| FlashGuess v2 (**current**) | `0x2BFDe743ef69fA79df673eE36BF29171710b0ce6` | https://sepolia-explorer.giwa.io/address/0x2BFDe743ef69fA79df673eE36BF29171710b0ce6 |
+| QuestBadge v2 (SBT) | `0xA164d4ea6b45305dE2817c53E88Fa2A6B3cb1F70` | https://sepolia-explorer.giwa.io/address/0xA164d4ea6b45305dE2817c53E88Fa2A6B3cb1F70 |
+| FlashGuess v2 | `0x2BFDe743ef69fA79df673eE36BF29171710b0ce6` | https://sepolia-explorer.giwa.io/address/0x2BFDe743ef69fA79df673eE36BF29171710b0ce6 |
+| QuestBadge v2.1 (premium Giwa SVG art, **current**) | `0xF7D5534228cc43D3B5c51C9a6447606bcD7b5723` | https://sepolia-explorer.giwa.io/address/0xF7D5534228cc43D3B5c51C9a6447606bcD7b5723 |
+| FlashGuess v2.1 (**current**) | `0x0f484c4B8A7A0303219D0388a6eeB044fC294810` | https://sepolia-explorer.giwa.io/address/0x0f484c4B8A7A0303219D0388a6eeB044fC294810 |
 
 v2 transactions:
 
@@ -25,6 +27,10 @@ v2 transactions:
 | 1 | Deploy QuestBadge v2 | `0x9f869854aee186fc25deb5a1e88ba8cc36e996dc8edf26dcd0859bd3319db443` |
 | 2 | Deploy FlashGuess v2 | `0x6729b91a84470735b236adf9b75c026a5c303d00372975cb3e3c2ca1ddd0dcd7` |
 | 3 | setAuthorized(FlashGuess v2, true) | `0xbb923958912b20f2c7bb56c1fe186f38e919e1e23819d1755036b2cbf02fce62` |
+| 4 | Deploy QuestBadge v2.1 | `0xd6a56926337cbee9833f0cc245f160e44949318919683c3fe3d4a69e6bc704cf` |
+| 5 | Deploy FlashGuess v2.1 | `0x8f9a7737db1dcf9c5131accf0d87dd93be601564162b91f917e95556f6165f1c` |
+| 6 | setAuthorized(FlashGuess v2.1, true) | `0xfbe69e4561c2e1cdd4f8c52295b616cc701cf470957f83f11df5dcb7ed5bf169` |
+| 7 | Mint WELCOME badge (v2.1 smoke test) | `0x2a7281c3d28bcde076aca7bffa031d2a20728b7d3865b8786fa03c8f5c677eba` |
 | 4 | mint WELCOME badge (deployer) | `0x4ad83b17713d06b30e0b7ff1ecdf61b1fa1c79b41967dfed9561a26b0856f6cb` |
 
 Smoke test: WELCOME token #1 minted by the deployer; `tokenURI(1)` decoded
@@ -107,3 +113,9 @@ QuestBadge art upgraded in-contract: official Giwa wing mark (from public/giwa-i
 - Tests: forge test — 33 passed, 0 failed.
 - Frontend addresses updated (chains.ts, Footer.tsx, about page); build clean; deployed to https://giwa-sbt.vercel.app via CLI.
 - Badge SVG preview: badge_preview_v21.svg (glow filter stripped for static preview only — on-chain URI retains it).
+
+## v2.1 — Premium on-chain badge art (6 Dec 2026)
+
+- QuestBadge upgraded with official Giwa wing mark, gradients + glow, per-quest motifs (welcome waves / gold bolt / compass), label plate and `GIWA SEPOLIA - 91342` caption in the base64 SVG `tokenURI`.
+- Frontend live at https://giwa-sbt.vercel.app with the v2.1 addresses.
+- On-chain smoke test: WELCOME badge minted to deployer, token 1, tx `0x2a7281c3d28bcde076aca7bffa031d2a20728b7d3865b8786fa03c8f5c677eba`; tokenURI(1) decoded on RPC — SVG contains the official Giwa wing paths + glow filter.
